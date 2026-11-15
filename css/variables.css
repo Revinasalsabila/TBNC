@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Design Tokens — Tefa Bakery & Coffee
+   Shared color palette, typography, and layout variables.
+   ========================================================================== */
+
+:root {
+  /* ── Colors ── */
+  --color-bg:          #faf5e9;
+  --color-bg-warm:     rgb(255, 244, 226);
+  --color-bg-alt:      #f0e5cf;
+  --color-paper:       #fffcf5;
+  --color-paper-light: #fffaf2;
+  --color-ink:         #3a2a22;
+  --color-ink-light:   #6b5a50;
+  --color-muted:       #7a6a5c;
+  --color-muted-light: #8a7a70;
+  --color-accent:      #a8472f;
+  --color-accent-dark: #913b26;
+  --color-accent-deep: #78301f;
+  --color-line:        #e6dcc8;
+  --color-line-alt:    #dfd3bf;
+  --color-line-warm:   #e6cfac;
+  --color-section-warm:#fde5c4;
+  --color-header-bg:   #faf6ec;
+  --color-footer-bg:   #3a2a22;
+  --color-footer-text: #f3e6d2;
+  --color-footer-muted:#cdb8a4;
+  --color-footer-line: #5a4538;
+  --color-footer-hover:#e6b08c;
+
+  /* ── Typography ── */
+  --font-sans:  "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+
+  /* ── Layout ── */
+  --content-padding: 5%;
+  --max-width:       1440px;
+
+  /* ── Transitions ── */
+  --transition-fast:   0.2s ease;
+  --transition-normal: 0.24s ease;
+  --transition-slow:   0.25s ease;
+}

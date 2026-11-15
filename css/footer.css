@@ -1,3 +1,10 @@
+/* ==========================================================================
+   footer.css — Site footer (footer.html)
+   Tefa Bakery & Coffee
+   ========================================================================== */
+
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+
 * {
   box-sizing: border-box;
 }
@@ -29,6 +36,8 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+/* ── Footer Layout ──────────────────────────────────────────────────────── */
+
 .site-footer {
   padding: 56px 5% calc(32px + env(safe-area-inset-bottom, 0px));
   background: #3a2a22;
@@ -41,6 +50,8 @@ a:focus-visible {
   justify-content: space-between;
   gap: 48px;
 }
+
+/* ── Brand Block ────────────────────────────────────────────────────────── */
 
 .footer-brand {
   max-width: 420px;
@@ -59,6 +70,8 @@ a:focus-visible {
   line-height: 1.7;
 }
 
+/* ── Links ──────────────────────────────────────────────────────────────── */
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +88,7 @@ a:focus-visible {
 }
 
 .footer-column a {
-  transition: color .2s ease;
+  transition: color 0.2s ease;
 }
 
 .footer-column a:hover,
@@ -96,6 +109,8 @@ a:focus-visible {
   line-height: 1.5;
 }
 
+/* ── Bottom Bar ─────────────────────────────────────────────────────────── */
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -109,6 +124,10 @@ a:focus-visible {
   line-height: 1.5;
 }
 
+/* ==========================================================================
+   Responsive — Tablet (max-width: 900px)
+   ========================================================================== */
+
 @media (max-width: 900px) {
   .footer-main {
     grid-template-columns: 1fr;
@@ -120,6 +139,10 @@ a:focus-visible {
     gap: 32px;
   }
 }
+
+/* ==========================================================================
+   Responsive — Mobile (max-width: 640px)
+   ========================================================================== */
 
 @media (max-width: 640px) {
   .site-footer {

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   splash.css — Loading splash screen animation
+   Tefa Bakery & Coffee
+   ========================================================================== */
+
+/* ── Splash Overlay ─────────────────────────────────────────────────────── */
+
+#splash {
+  --splash-bg: #fff6eb;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background: var(--splash-bg);
+  animation: splash-lift 0.8s ease-in-out 2.4s forwards;
+}
+
+body.splash-active {
+  overflow: hidden;
+}
+
+#splash *,
+#splash *::before,
+#splash *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Title Letters ──────────────────────────────────────────────────────── */
+
+#splash .title {
+  position: relative;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  color: #3a2a22;
+  font-family: "Lora", serif;
+  font-size: clamp(32px, 8vw, 72px);
+  text-align: center;
+}
+
+#splash .letter {
+  position: relative;
+  display: inline-block;
+  padding: 0 1px;
+  font-family: "Lora", serif;
+  opacity: 0;
+  animation: splash-letter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+#splash .letter.space {
+  width: 0.3em;
+  padding: 0;
+}
+
+/* Letter stagger delays */
+#splash .letter:nth-child(1)  { animation-delay: 0s; }
+#splash .letter:nth-child(2)  { animation-delay: 0.07s; }
+#splash .letter:nth-child(3)  { animation-delay: 0.14s; }
+#splash .letter:nth-child(4)  { animation-delay: 0.21s; }
+#splash .letter:nth-child(5)  { animation-delay: 0.28s; }
+#splash .letter:nth-child(6)  { animation-delay: 0.35s; }
+#splash .letter:nth-child(8)  { animation-delay: 0.49s; }
+#splash .letter:nth-child(9)  { animation-delay: 0.56s; }
+#splash .letter:nth-child(10) { animation-delay: 0.63s; }
+#splash .letter:nth-child(11) { animation-delay: 0.7s; }
+#splash .letter:nth-child(12) { animation-delay: 0.77s; }
+
+/* ── Logo ───────────────────────────────────────────────────────────────── */
+
+#splash .logo {
+  position: relative;
+  top: 0;
+  z-index: 3;
+  width: clamp(72px, 16vw, 160px);
+  aspect-ratio: 1;
+  margin-left: 16px;
+  padding: 8px;
+  border-radius: 50%;
+  background-color: #f5e8c8;
+  object-fit: contain;
+  opacity: 0;
+  animation: splash-letter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both;
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────────── */
+
+@keyframes splash-letter {
+  from {
+    transform: translate3d(0, 16px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes splash-lift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+    visibility: hidden;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ──────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  #splash {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+  }
+
+  #splash .letter,
+  #splash .logo {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+    animation-fill-mode: forwards;
+  }
+}
