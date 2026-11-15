@@ -11,7 +11,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
@@ -80,7 +80,7 @@
   </section>
 
   <!-- ════════════════════════════════════════════════════════════════════
-       PRODUCTS SECTION
+       PRODUCTS SECTION (CAROUSEL)
        ════════════════════════════════════════════════════════════════════ -->
   <section id="produk" class="products">
     <div class="products-heading">
@@ -88,11 +88,34 @@
         <div class="section-kicker">PILIHAN DARI ETALASE KAMI</div>
         <h2 class="section-title">Yang selalu jadi favorit.</h2>
       </div>
-      <a class="all-products" href="product.html">Lihat semua produk ⬈</a>
+      <div class="products-heading-actions">
+        <!-- Carousel Nav Buttons in Header for easy access -->
+        <div class="carousel-nav-inline">
+          <button class="carousel-arrow carousel-prev-btn" type="button" aria-label="Produk sebelumnya" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button class="carousel-arrow carousel-next-btn" type="button" aria-label="Produk berikutnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <a class="all-products" href="product.html">Lihat semua produk ⬈</a>
+      </div>
     </div>
 
-    <div class="product-carousel">
-      <div class="product-grid">
+    <div class="product-carousel" role="region" aria-label="Koleksi produk unggulan">
+      <!-- Side Navigation Arrow Previous -->
+      <button class="product-carousel-button product-carousel-previous" type="button" aria-label="Produk sebelumnya" disabled>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Carousel Track / Grid (Tampil 3 kartu sekaligus di desktop) -->
+      <div class="product-grid" tabindex="0" role="feed" aria-label="Daftar produk carousel">
 
         <!-- Card 1 — Roti Boy -->
         <article class="product-card">
@@ -105,8 +128,8 @@
             <span class="product-price">Rp8.000</span>
           </div>
           <h3 class="product-name">Roti Boy</h3>
-          <p class="product-description">Roti lembut dengan isian cokelat melimpah.</p>
-          <div class="product-order"><a href="#">Pesan roti ini ⬈</a></div>
+          <p class="product-description">Roti lembut dengan isian cokelat melimpah dan aroma khas kopi mentega.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
         </article>
 
         <!-- Card 2 — Roti Abon Sapi -->
@@ -116,12 +139,12 @@
             <span class="product-badge">FAVORIT</span>
           </div>
           <div class="product-meta">
-            <span class="product-category">ROTI MANIS</span>
-            <span class="product-price">Rp9.000</span>
+            <span class="product-category">ROTI GURIH</span>
+            <span class="product-price">Rp12.000</span>
           </div>
           <h3 class="product-name">Roti Abon Sapi</h3>
-          <p class="product-description">Gurihnya abon bersatu dalam genggaman roti.</p>
-          <div class="product-order"><a href="#">Pesan roti ini ⬈</a></div>
+          <p class="product-description">Gurihnya taburan abon sapi pilihan bersatu dengan kelembutan roti.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
         </article>
 
         <!-- Card 3 — Roti Pisang Coklat -->
@@ -131,18 +154,133 @@
             <span class="product-badge">FAVORIT</span>
           </div>
           <div class="product-meta">
-            <span class="product-category">ROTI GURIH</span>
-            <span class="product-price">Rp12.000</span>
+            <span class="product-category">ROTI MANIS</span>
+            <span class="product-price">Rp10.000</span>
           </div>
           <h3 class="product-name">Roti Pisang Coklat</h3>
-          <p class="product-description">Pisang dan coklat bertemu coklat penghantar lezat.</p>
-          <div class="product-order"><a href="#">Pesan roti ini ⬈</a></div>
+          <p class="product-description">Pisang manis raja dan cokelat leleh berkualitas dalam gigitan empuk.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
+        </article>
+
+        <!-- Card 4 — Roti Keju Susu -->
+        <article class="product-card">
+          <div class="product-image product-image-cheese">
+            <img src="assets/img2.png" alt="Roti Keju Susu" loading="lazy">
+            <span class="product-badge">BEST SELLER</span>
+          </div>
+          <div class="product-meta">
+            <span class="product-category">ROTI MANIS</span>
+            <span class="product-price">Rp9.000</span>
+          </div>
+          <h3 class="product-name">Roti Keju Susu</h3>
+          <p class="product-description">Perpaduan gurih keju parut berlimpah dan manis lembutnya vla susu.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
+        </article>
+
+        <!-- Card 5 — Roti Sosis Mayo -->
+        <article class="product-card">
+          <div class="product-image product-image-beef">
+            <img src="assets/img3.png" alt="Roti Sosis Mayo" loading="lazy">
+            <span class="product-badge">GURIH</span>
+          </div>
+          <div class="product-meta">
+            <span class="product-category">ROTI GURIH</span>
+            <span class="product-price">Rp11.000</span>
+          </div>
+          <h3 class="product-name">Roti Sosis Mayo</h3>
+          <p class="product-description">Sosis daging sapi premium dibalut kelembutan roti dan saus mayo segar.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
+        </article>
+
+        <!-- Card 6 — Roti Cokelat Klasik -->
+        <article class="product-card">
+          <div class="product-image product-image-chocolate">
+            <img src="assets/img4.png" alt="Roti Cokelat Klasik" loading="lazy">
+            <span class="product-badge">KLASIK</span>
+          </div>
+          <div class="product-meta">
+            <span class="product-category">ROTI MANIS</span>
+            <span class="product-price">Rp8.000</span>
+          </div>
+          <h3 class="product-name">Roti Cokelat Klasik</h3>
+          <p class="product-description">Roti manis tradisional berisikan pasta dark cokelat yang lumer di mulut.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
+        </article>
+
+        <!-- Card 7 — Roti Cokelat Keju -->
+        <article class="product-card">
+          <div class="product-image product-image-cheese">
+            <img src="assets/img2.png" alt="Roti Cokelat Keju" loading="lazy">
+            <span class="product-badge">FAVORIT</span>
+          </div>
+          <div class="product-meta">
+            <span class="product-category">ROTI MANIS</span>
+            <span class="product-price">Rp10.000</span>
+          </div>
+          <h3 class="product-name">Roti Cokelat Keju</h3>
+          <p class="product-description">Kombinasi sempurna cokelat lezat dan parutan keju cheddar istimewa.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
+        </article>
+
+        <!-- Card 8 — Roti Daging Asap -->
+        <article class="product-card">
+          <div class="product-image product-image-beef">
+            <img src="assets/img3.png" alt="Roti Daging Asap" loading="lazy">
+            <span class="product-badge">SPESIAL</span>
+          </div>
+          <div class="product-meta">
+            <span class="product-category">ROTI GURIH</span>
+            <span class="product-price">Rp13.000</span>
+          </div>
+          <h3 class="product-name">Roti Daging Asap</h3>
+          <p class="product-description">Irisan smoked beef gurih dengan lelehan saus keju dan peterseli.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
+        </article>
+
+        <!-- Card 9 — Roti Blueberry Crumble -->
+        <article class="product-card">
+          <div class="product-image product-image-chocolate">
+            <img src="assets/img4.png" alt="Roti Blueberry Crumble" loading="lazy">
+            <span class="product-badge">BARU</span>
+          </div>
+          <div class="product-meta">
+            <span class="product-category">ROTI MANIS</span>
+            <span class="product-price">Rp9.500</span>
+          </div>
+          <h3 class="product-name">Roti Blueberry</h3>
+          <p class="product-description">Selai blueberry asli dengan taburan crumble manis renyah di atasnya.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
+        </article>
+
+        <!-- Card 10 — Roti Sisir Mentega -->
+        <article class="product-card">
+          <div class="product-image product-image-cheese">
+            <img src="assets/img2.png" alt="Roti Sisir Mentega" loading="lazy">
+            <span class="product-badge">KLASIK</span>
+          </div>
+          <div class="product-meta">
+            <span class="product-category">ROTI MANIS</span>
+            <span class="product-price">Rp8.500</span>
+          </div>
+          <h3 class="product-name">Roti Sisir Mentega</h3>
+          <p class="product-description">Roti sisir legendaris beraroma butter harum dengan taburan gula halus.</p>
+          <div class="product-order"><a href="product.html">Pesan roti ini ⬈</a></div>
         </article>
 
       </div>
 
-      <button class="product-carousel-button product-carousel-previous" type="button" aria-label="Produk sebelumnya" hidden>&lt;</button>
-      <button class="product-carousel-button product-carousel-next" type="button" aria-label="Produk berikutnya">&gt;</button>
+      <!-- Side Navigation Arrow Next -->
+      <button class="product-carousel-button product-carousel-next" type="button" aria-label="Produk berikutnya">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Carousel Indicator Dots & Progress -->
+    <div class="carousel-footer">
+      <div class="carousel-dots" role="tablist" aria-label="Pilih halaman produk"></div>
+      <div class="carousel-counter" aria-live="polite">Halaman 1</div>
     </div>
   </section>
 
