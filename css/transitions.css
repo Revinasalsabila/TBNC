@@ -17,8 +17,14 @@
   box-shadow: 0 0 10px rgba(168, 71, 47, 0.5);
 }
 
+/* Sembunyikan progress bar jika splash sedang aktif agar tidak mengganggu */
+body.splash-active #page-progress-bar {
+  display: none !important;
+}
+
 /* ── Efek Masuk Halaman (Page Enter Animation) ─────────────────────────── */
-body {
+/* Kecualikan saat body memiliki class splash-active agar splash screen tidak ikut transisi / terpotong */
+body:not(.splash-active) {
   animation: page-fade-slide-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
