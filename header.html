@@ -79,22 +79,13 @@
 
         try {
           if (window.parent && window.parent.document) {
-            e.preventDefault();
-            var parentBody = window.parent.document.body;
             var parentProgressBar = window.parent.document.getElementById('page-progress-bar');
             if (parentProgressBar) {
               parentProgressBar.style.opacity = '1';
-              parentProgressBar.style.width = '65%';
+              parentProgressBar.style.width = '75%';
             }
-            parentBody.classList.add('page-leaving');
-
-            setTimeout(function () {
-              window.parent.location.href = href;
-            }, 180);
           }
-        } catch (err) {
-          // Jika cross-origin fallback ke perilaku default target="_parent"
-        }
+        } catch (err) {}
       });
     })();
   </script>

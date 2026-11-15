@@ -2,13 +2,13 @@
  * page-transition.js — Smooth Page Transition & Loading Indicator
  * Tefa Bakery & Coffee
  *
- * Memberikan animasi transisi halus saat berpindah antar halaman internal,
- * menampilkan progress bar animasi di bagian atas, dan scroll reveal untuk elemen.
+ * Memberikan animasi progress bar halus saat navigasi dan scroll reveal.
+ * Tidak ada efek layar putih / page blank saat berpindah halaman.
  */
 (function () {
   'use strict';
 
-  // 1. Buat Progress Bar Elemen jika belum ada
+  // 1. Progress Bar Elemen di bagian atas layar
   var progressBar = document.getElementById('page-progress-bar');
   if (!progressBar) {
     progressBar = document.createElement('div');
@@ -16,11 +16,7 @@
     document.body.appendChild(progressBar);
   }
 
-  // Tampilkan progress saat halaman baru dimuat
-  window.addEventListener('DOMContentLoaded', function () {
-    progressBar.style.width = '70%';
-  });
-
+  // Tampilkan progress halus saat halaman selesai dimuat
   window.addEventListener('load', function () {
     progressBar.style.width = '100%';
     setTimeout(function () {
@@ -29,11 +25,11 @@
         progressBar.style.width = '0%';
         progressBar.style.opacity = '1';
       }, 300);
-    }, 200);
+    }, 150);
   });
 
   /**
-   * Handle klik link internal agar terjadi transisi keluar yang mulus
+   * Handle klik link internal: jalankan progress bar tanpa mematikan opacity body
    */
   function handleLinkClick(e) {
     var target = e.target.closest('a');
@@ -42,10 +38,10 @@
     var href = target.getAttribute('href');
     if (!href) return;
 
-    // Abaikan anchor link hash dalam halaman (#beranda, #produk, dll)
+    // Abaikan hash link dalam halaman (#beranda, #produk, dll)
     if (href.startsWith('#')) return;
 
-    // Abaikan protokol luar, mailto, tel, target _blank, atau modifier key
+    // Abaikan protokol luar, mailto, tel, target _blank, atau shortcut keyboard
     if (
       href.startsWith('mailto:') ||
       href.startsWith('tel:') ||
@@ -59,32 +55,16 @@
       return;
     }
 
-    // Hanya tangani link halaman internal (.html)
+    // Jalankan progress bar sebagai feedback instan ke user saat navigasi dimulai
     if (href.endsWith('.html') || href.includes('.html#')) {
-      e.preventDefault();
-
-      // Mulai progress bar & animasi page leaving
       progressBar.style.opacity = '1';
-      progressBar.style.width = '65%';
-      document.body.classList.add('page-leaving');
-
-      setTimeout(function () {
-        window.location.href = href;
-      }, 200);
+      progressBar.style.width = '75%';
     }
   }
 
   document.addEventListener('click', handleLinkClick);
 
-  // Tangani bfcache (ketika user klik tombol Back di browser)
-  window.addEventListener('pageshow', function (event) {
-    if (event.persisted) {
-      document.body.classList.remove('page-leaving');
-      progressBar.style.width = '0%';
-    }
-  });
-
-  // 2. Intersection Observer untuk Scroll Reveal animasi konten
+  // 2. Intersection Observer untuk Scroll Reveal konten halaman
   if ('IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function (entries, observer) {
       entries.forEach(function (entry) {
@@ -94,15 +74,14 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -40px 0px',
-      threshold: 0.12
+      rootMargin: '0px 0px -30px 0px',
+      threshold: 0.1
     });
 
     document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
       revealObserver.observe(el);
     });
   } else {
-    // Fallback jika browser tidak support observer
     document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
       el.classList.add('is-revealed');
     });

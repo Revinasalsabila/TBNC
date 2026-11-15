@@ -22,35 +22,17 @@ body.splash-active #page-progress-bar {
   display: none !important;
 }
 
-/* ── Efek Masuk Halaman (Page Enter Animation) ─────────────────────────── */
-/* Kecualikan saat body memiliki class splash-active agar splash screen tidak ikut transisi / terpotong */
-body:not(.splash-active) {
-  animation: page-fade-slide-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Efek transisi keluar saat navigasi ke halaman lain */
-body.page-leaving {
-  opacity: 0 !important;
-  transform: translateY(-8px) scale(0.995);
-  transition: opacity 0.22s ease-out, transform 0.22s ease-out;
-}
-
-@keyframes page-fade-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ── Efek Masuk Halaman (Tanpa kedip putih, tanpa translate pada body) ──── */
+/* Hindari animasi translate pada body agar tidak merusak fixed splash overlay */
+body.page-loaded {
+  opacity: 1;
 }
 
 /* ── Subtle Scroll Reveal Effects untuk Elemen Konten ───────────────────── */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -62,12 +44,16 @@ body.page-leaving {
 /* ── Accessibility: Reduced Motion ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   body,
-  body.page-leaving,
   .reveal-on-scroll {
     animation: none !important;
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
+  }
+  #page-progress-bar {
+    display: none;
+  }
+}
   }
   #page-progress-bar {
     display: none;
