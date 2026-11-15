@@ -5,6 +5,15 @@
 
 /* ── Splash Overlay ─────────────────────────────────────────────────────── */
 
+/* Jika sudah pernah dikunjungi di sesi ini, sembunyikan seketika tanpa flash */
+html.no-splash #splash {
+  display: none !important;
+}
+
+html.no-splash body.splash-active {
+  overflow: auto !important;
+}
+
 #splash {
   --splash-bg: #fff6eb;
 
