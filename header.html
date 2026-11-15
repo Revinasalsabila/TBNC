@@ -41,5 +41,62 @@
     <div class="opening-status">☀ Buka senin - jum'at · 07.00-16.00</div>
 
   </header>
+
+  <!-- Script untuk mendeteksi halaman aktif & transisi klik menu -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Tandai tab aktif berdasarkan hash atau URL parent
+      function updateActiveTab() {
+        var hash = window.location.hash;
+        var navLinks = document.querySelectorAll('.main-nav a');
+        navLinks.forEach(function (link) {
+          link.classList.remove('is-current-page');
+        });
+
+        if (hash === '#nav-products') {
+          var target = document.getElementById('nav-products');
+          if (target) target.classList.add('is-current-page');
+        } else if (hash === '#nav-about') {
+          var target = document.getElementById('nav-about');
+          if (target) target.classList.add('is-current-page');
+        } else {
+          var target = document.getElementById('nav-home');
+          if (target) target.classList.add('is-current-page');
+        }
+      }
+
+      window.addEventListener('hashchange', updateActiveTab);
+      updateActiveTab();
+
+      // 2. Transisi halus saat klik link navigasi dari dalam iframe header
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+
+        try {
+          if (window.parent && window.parent.document) {
+            e.preventDefault();
+            var parentBody = window.parent.document.body;
+            var parentProgressBar = window.parent.document.getElementById('page-progress-bar');
+            if (parentProgressBar) {
+              parentProgressBar.style.opacity = '1';
+              parentProgressBar.style.width = '65%';
+            }
+            parentBody.classList.add('page-leaving');
+
+            setTimeout(function () {
+              window.parent.location.href = href;
+            }, 180);
+          }
+        } catch (err) {
+          // Jika cross-origin fallback ke perilaku default target="_parent"
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
