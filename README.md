@@ -28,8 +28,10 @@ TBNC/
 │
 ├── assets/
 │   ├── logo1.png       ← Logo Tefa Bakery
-│   ├── img1.png        ← Hero image
-│   ├── img2–5.png      ← Gambar produk & lokasi
+│   ├── image.png       ← Background hero
+│   ├── img1.png        ← Gambar roti (juga digunakan sebagai img5)
+│   ├── img2–4.png      ← Gambar produk
+│   ├── img5.png        ← Gambar roti di section kunjungan
 │   └── tentang1.png    ← Gambar halaman tentang
 │
 └── README.md
