@@ -71,29 +71,9 @@ a:focus-visible {
 /* ── Hero Section ───────────────────────────────────────────────────────── */
 
 .hero {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: start;
-  gap: 64px;
   padding-top: 52px;
   padding-bottom: 72px;
   background: transparent;
-}
-
-.hero > div:first-child {
-  padding: clamp(24px, 4vw, 44px);
-  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
-  border-radius: var(--radius-panel, 32px);
-  background: var(--color-glass, rgba(255, 255, 255, 0.62));
-  box-shadow: var(--shadow-glass, 0 18px 48px rgba(58, 42, 34, 0.1));
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
-}
-
-.figure img {
-  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
-  border-radius: var(--radius-panel, 32px);
-  box-shadow: var(--shadow-glass, 0 18px 48px rgba(58, 42, 34, 0.1));
 }
 
 .eyebrow {
@@ -149,14 +129,6 @@ a:focus-visible {
 }
 
 /* ── Figure / Image ─────────────────────────────────────────────────────── */
-
-.figure img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 5 / 6;
-  object-fit: cover;
-}
-
 .figure figcaption {
   display: flex;
   justify-content: space-between;
@@ -392,11 +364,6 @@ a:focus-visible {
     height: 140px;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
   .vm-grid,
   .find-grid {
     grid-template-columns: 1fr;
@@ -428,16 +395,8 @@ a:focus-visible {
   }
 
   .hero {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
     padding-top: 36px;
     padding-bottom: 48px;
-  }
-
-  .hero > div:first-child {
-    padding: 22px;
-    border-radius: 24px;
   }
 
   .hero h1 {
@@ -469,16 +428,6 @@ a:focus-visible {
 
   .story p + p {
     margin-top: 14px;
-  }
-
-  .figure {
-    width: 100%;
-    margin-top: 12px;
-  }
-
-  .figure img {
-    border-radius: 20px;
-    aspect-ratio: 4 / 3;
   }
 
   .vm {

@@ -135,8 +135,9 @@
     var targetCard = cards[targetCardIndex];
 
     if (targetCard) {
+      var paddingLeft = parseFloat(window.getComputedStyle(grid).paddingLeft) || 0;
       grid.scrollTo({
-        left: targetCard.offsetLeft - grid.offsetLeft,
+        left: targetCard.offsetLeft - grid.offsetLeft - paddingLeft,
         behavior: 'smooth'
       });
     }

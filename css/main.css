@@ -53,12 +53,18 @@ html::-webkit-scrollbar {
 .hero::before {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: 0 0 -180px;
   background: url("../assets/image.png") center right / cover no-repeat;
   content: "";
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 100%),
+    linear-gradient(180deg, #000 0%, #000 calc(100% - 180px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 100%),
+    linear-gradient(180deg, #000 0%, #000 calc(100% - 180px), transparent 100%);
+  mask-composite: intersect;
 }
 
 .hero-copy {
@@ -175,6 +181,8 @@ html::-webkit-scrollbar {
 /* ── Features Bar ───────────────────────────────────────────────────────── */
 
 .features {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -281,7 +289,7 @@ html::-webkit-scrollbar {
 
 .product-carousel {
   position: relative;
-  margin-top: 36px;
+  margin-top: 0;
 }
 
 /* Floating side navigation buttons for desktop/tablet */
@@ -341,11 +349,13 @@ html::-webkit-scrollbar {
   gap: 28px;
   overflow-x: auto;
   overflow-y: hidden;
+  margin-inline: -36px;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 40px;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 12px 4px;
+  padding: 24px 40px 58px;
   cursor: grab;
   user-select: none;
 }
@@ -371,7 +381,7 @@ html::-webkit-scrollbar {
   border-radius: var(--radius-card);
   background: var(--color-glass);
   scroll-snap-align: start;
-  box-shadow: 0 12px 32px rgba(58, 42, 34, 0.08);
+  box-shadow: 0 8px 18px rgba(58, 42, 34, 0.08);
   transition:
     transform var(--transition-normal),
     box-shadow var(--transition-normal);
@@ -381,7 +391,7 @@ html::-webkit-scrollbar {
 
 @media (hover: hover) {
   .product-card:hover {
-    box-shadow: 0 18px 38px rgba(58, 42, 34, 0.14);
+    box-shadow: 0 12px 24px rgba(58, 42, 34, 0.14);
   }
 }
 
@@ -495,7 +505,7 @@ html::-webkit-scrollbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 24px;
+  margin-top: 12px;
   padding: 0 4px;
 }
 
@@ -799,8 +809,12 @@ html::-webkit-scrollbar {
 
   .product-grid {
     gap: 16px;
+    margin-left: 0;
     margin-right: -5vw;
+    padding-left: 4px;
     padding-right: 5vw;
+    scroll-padding-left: 4px;
+    scroll-padding-right: 5vw;
   }
 
   /* On mobile: 1 card takes up ~84vw for comfortable peek */
