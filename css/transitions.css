@@ -10,11 +10,11 @@
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, var(--color-accent, #a8472f), #e9a44f);
+  background: linear-gradient(90deg, var(--color-accent, #a8472f), var(--palette-honey, #e9a44f));
   z-index: 10000;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
   pointer-events: none;
-  box-shadow: 0 0 10px rgba(168, 71, 47, 0.5);
+  box-shadow: 0 0 10px rgba(168, 71, 47, 0.3);
 }
 
 /* Sembunyikan progress bar jika splash sedang aktif agar tidak mengganggu */
@@ -31,14 +31,26 @@ body.page-loaded {
 /* ── Subtle Scroll Reveal Effects untuk Elemen Konten ───────────────────── */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  filter: blur(3px);
+  transform: translateY(18px);
+  transition:
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll.is-revealed {
   opacity: 1;
+  filter: blur(0);
   transform: translateY(0);
+}
+
+.product-card.reveal-on-scroll {
+  transition:
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--transition-normal, 0.24s ease);
 }
 
 /* ── Accessibility: Reduced Motion ──────────────────────────────────────── */
@@ -47,6 +59,7 @@ body.page-loaded {
   .reveal-on-scroll {
     animation: none !important;
     transition: none !important;
+    filter: none !important;
     transform: none !important;
     opacity: 1 !important;
   }

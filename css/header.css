@@ -17,8 +17,8 @@ body {
 }
 
 body {
-  background: var(--color-header-bg, #faf6ec);
-  color: var(--color-ink, #3a2a22);
+  background: transparent;
+  color: var(--color-ink, #35443e);
   font-family: var(--font-sans, Inter, Arial, sans-serif);
 }
 
@@ -49,8 +49,10 @@ a:focus-visible {
   justify-content: space-between;
   gap: 16px;
   padding: 16px 5%;
-  border-bottom: 1px solid #e6dcc8;
-  background: #faf6ec;
+  border-bottom: 1px solid rgba(126, 96, 87, 0.14);
+  border-radius: 0 0 22px 22px;
+  background: transparent;
+  box-shadow: 0 10px 28px rgba(58, 42, 34, 0.07);
 }
 
 /* ── Brand ──────────────────────────────────────────────────────────────── */
@@ -69,8 +71,9 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 3px solid #e6dcc8;
+  border: 3px solid rgba(255, 255, 255, 0.82);
   border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(58, 42, 34, 0.12);
 }
 
 .brand-mark img {
@@ -88,7 +91,7 @@ a:focus-visible {
 }
 
 .brand-title {
-  color: #a8472f;
+  color: var(--color-accent, #a8472f);
   font-size: 34px;
   line-height: 1.1;
 }
@@ -122,7 +125,8 @@ a:focus-visible {
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: #a8472f;
+  border-radius: var(--radius-pill, 999px);
+  background-color: var(--color-accent, #a8472f);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
@@ -130,7 +134,7 @@ a:focus-visible {
 
 .main-nav a:hover,
 .main-nav a:focus-visible {
-  color: #a8472f;
+  color: var(--color-accent, #a8472f);
 }
 
 .main-nav a:hover::after,
@@ -140,7 +144,7 @@ a:focus-visible {
 }
 
 .main-nav a.is-current-page {
-  color: #a8472f;
+  color: var(--color-accent, #a8472f);
   font-weight: 600;
 }
 
@@ -151,7 +155,7 @@ a:focus-visible {
 /* ── Opening Status ─────────────────────────────────────────────────────── */
 
 .opening-status {
-  color: #6b5a50;
+  color: var(--color-muted, #7a6a5c);
   font-size: 14px;
 }
 
@@ -204,7 +208,7 @@ a:focus-visible {
     font-size: 13px;
     width: 100%;
     justify-content: space-between;
-    border-top: 1px solid #ebdcc5;
+    border-top: 1px solid rgba(126, 96, 87, 0.14);
     padding-top: 8px;
   }
 

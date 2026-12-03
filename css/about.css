@@ -11,6 +11,14 @@
   padding: 0;
 }
 
+.vm-grid > div:first-child {
+  background: rgba(240, 229, 207, 0.68);
+}
+
+.vm-grid > div:last-child {
+  background: rgba(253, 229, 196, 0.58);
+}
+
 html {
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -22,8 +30,8 @@ html::-webkit-scrollbar {
 }
 
 body {
-  background: var(--color-bg, #faf5e9);
-  color: var(--color-ink, #3a2a20);
+  background: var(--color-bg-warm, #f2f7f4);
+  color: var(--color-ink, #35443e);
   font-family: var(--font-sans, "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif);
   line-height: 1.5;
 }
@@ -34,7 +42,7 @@ a {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--color-accent, #a8472e);
+  outline: 2px solid var(--color-accent, #a8472f);
   outline-offset: 3px;
 }
 
@@ -55,7 +63,9 @@ a:focus-visible {
   width: 100%;
   height: 95px;
   border: 0;
-  background: #faf6ec;
+  background: var(--color-header-bg, rgba(248, 251, 249, 0.84));
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
 }
 
 /* ── Hero Section ───────────────────────────────────────────────────────── */
@@ -64,14 +74,30 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   align-items: start;
-  gap: 96px;
-  padding-top: 64px;
-  padding-bottom: 96px;
-  background: rgb(255, 244, 226);
+  gap: 64px;
+  padding-top: 52px;
+  padding-bottom: 72px;
+  background: transparent;
+}
+
+.hero > div:first-child {
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-panel, 32px);
+  background: var(--color-glass, rgba(255, 255, 255, 0.62));
+  box-shadow: var(--shadow-glass, 0 18px 48px rgba(58, 42, 34, 0.1));
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.figure img {
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-panel, 32px);
+  box-shadow: var(--shadow-glass, 0 18px 48px rgba(58, 42, 34, 0.1));
 }
 
 .eyebrow {
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -79,7 +105,7 @@ a:focus-visible {
 
 .hero h1 {
   margin-top: 48px;
-  color: var(--color-ink, #3a2a20);
+  color: var(--color-ink, #35443e);
   font-family: var(--font-serif, "Lora", Georgia, serif);
   font-size: 68px;
   font-weight: 400;
@@ -89,7 +115,7 @@ a:focus-visible {
 .lead {
   max-width: 660px;
   margin-top: 36px;
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
   font-family: var(--font-serif, "Lora", Georgia, serif);
   font-size: 27px;
   line-height: 1.55;
@@ -108,7 +134,7 @@ a:focus-visible {
 .story {
   max-width: 690px;
   margin-top: 22px;
-  color: #a8472e;
+  color: var(--color-accent, #a8472f);
   font-family: var(--font-serif, "Lora", Georgia, serif);
   font-size: 17px;
   line-height: 1.5;
@@ -135,20 +161,35 @@ a:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 14px;
-  color: #2b2927;
+  margin: 14px 8px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-glass, rgba(255, 255, 255, 0.62));
+  color: var(--color-ink, #35443e);
   font-size: 13px;
+  backdrop-filter: blur(12px);
 }
 
 .figure figcaption span:last-child {
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
 }
 
 /* ── Vision & Mission ───────────────────────────────────────────────────── */
 
 .vm {
   padding: 72px 0 80px;
-  background: var(--color-bg, #faf5e9);
+  background: linear-gradient(180deg, rgba(240, 229, 207, 0.54), rgba(253, 229, 196, 0.24));
+}
+
+.vm-grid > div {
+  padding: 30px;
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-card, 26px);
+  background: var(--color-glass, rgba(255, 255, 255, 0.62));
+  box-shadow: 0 12px 32px rgba(58, 42, 34, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .vm-grid {
@@ -168,7 +209,7 @@ a:focus-visible {
 .vision {
   max-width: 520px;
   margin-top: 36px;
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
   font-family: var(--font-serif, "Lora", Georgia, serif);
   font-size: 35px;
   line-height: 1.35;
@@ -183,7 +224,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 46px 1fr;
   padding: 18px 0;
-  border-bottom: 1px solid var(--color-line, #d9cdb8);
+  border-bottom: 1px solid var(--color-line, #dce7e1);
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
@@ -194,7 +235,7 @@ a:focus-visible {
 }
 
 .mission li span {
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
   font-size: 18px;
   font-weight: 400;
 }
@@ -203,7 +244,10 @@ a:focus-visible {
 
 .find {
   padding: 64px 0;
-  background: #fde5c4;
+  margin: 12px 3%;
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-panel, 32px);
+  background: linear-gradient(135deg, rgba(233, 164, 79, 0.22), rgba(240, 229, 207, 0.64));
 }
 
 .find-container {
@@ -232,8 +276,10 @@ a:focus-visible {
   min-width: 0;
   height: 340px;
   overflow: hidden;
-  border-radius: 4px;
-  background: linear-gradient(135deg, #8b5e3c, #4e3320 60%, #a9794a);
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-card, 26px);
+  background: linear-gradient(135deg, var(--palette-sand), var(--palette-peach) 60%, var(--palette-honey));
+  box-shadow: 0 14px 36px rgba(58, 42, 34, 0.12);
 }
 
 .about-visual iframe {
@@ -248,6 +294,13 @@ a:focus-visible {
 .info {
   flex: 2 1 420px;
   min-width: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-card, 26px);
+  background: var(--color-glass, rgba(255, 255, 255, 0.62));
+  box-shadow: 0 12px 32px rgba(58, 42, 34, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .info h3 {
@@ -259,7 +312,7 @@ a:focus-visible {
 
 .addr {
   margin-top: 22px;
-  color: #7a6a5c;
+  color: var(--color-muted, #7a6a5c);
   font-size: 18px;
   line-height: 1.75;
 }
@@ -270,13 +323,13 @@ a:focus-visible {
   gap: 16px;
   margin-top: 36px;
   padding: 18px 0;
-  border-top: 1px solid var(--color-line, #d9cdb8);
-  border-bottom: 1px solid var(--color-line, #d9cdb8);
+  border-top: 1px solid var(--color-line, #dce7e1);
+  border-bottom: 1px solid var(--color-line, #dce7e1);
   font-size: 17px;
 }
 
 .open span:last-child {
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
 }
 
 .contact-title {
@@ -298,16 +351,16 @@ a:focus-visible {
 
 .contact .k {
   width: 76px;
-  color: #7a6a5c;
+  color: var(--color-muted, #7a6a5c);
 }
 
 .contact a:hover {
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
 }
 
 .contact svg {
   flex: none;
-  color: var(--color-accent, #a8472e);
+  color: var(--color-accent, #a8472f);
 }
 
 /* ── Footer iframe ──────────────────────────────────────────────────────── */
@@ -317,7 +370,9 @@ a:focus-visible {
   width: 100%;
   height: 380px;
   border: 0;
-  background: #3a2a22;
+  overflow: hidden;
+  border-radius: var(--radius-panel, 32px) var(--radius-panel, 32px) 0 0;
+  background: var(--color-footer-bg, #e8f0ec);
 }
 
 /* ── Accessibility: Reduced Motion ──────────────────────────────────────── */
@@ -380,6 +435,11 @@ a:focus-visible {
     padding-bottom: 48px;
   }
 
+  .hero > div:first-child {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
   .hero h1 {
     margin-top: 16px;
     font-size: clamp(28px, 7.5vw, 36px);
@@ -417,7 +477,7 @@ a:focus-visible {
   }
 
   .figure img {
-    border-radius: 6px;
+    border-radius: 20px;
     aspect-ratio: 4 / 3;
   }
 
@@ -430,6 +490,11 @@ a:focus-visible {
     flex-direction: column;
     gap: 36px;
     margin-top: 24px;
+  }
+
+  .vm-grid > div {
+    padding: 22px;
+    border-radius: 22px;
   }
 
   .vm h2 {
@@ -460,6 +525,8 @@ a:focus-visible {
 
   .find {
     padding: 44px 0;
+    margin: 10px 3%;
+    border-radius: 24px;
   }
 
   .find-container {
@@ -486,7 +553,7 @@ a:focus-visible {
 
   .about-visual {
     height: 220px;
-    border-radius: 6px;
+    border-radius: 20px;
   }
 
   .info h3 {

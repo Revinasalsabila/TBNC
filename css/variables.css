@@ -5,9 +5,13 @@
 
 :root {
   /* ── Colors ── */
+  --palette-cream:     #faf6ec;
+  --palette-sand:      #f0e5cf;
+  --palette-honey:     #e9a44f;
+  --palette-peach:     #fde5c4;
   --color-bg:          #faf5e9;
   --color-bg-warm:     rgb(255, 244, 226);
-  --color-bg-alt:      #f0e5cf;
+  --color-bg-alt:      var(--palette-sand);
   --color-paper:       #fffcf5;
   --color-paper-light: #fffaf2;
   --color-ink:         #3a2a22;
@@ -20,13 +24,20 @@
   --color-line:        #e6dcc8;
   --color-line-alt:    #dfd3bf;
   --color-line-warm:   #e6cfac;
-  --color-section-warm:#fde5c4;
-  --color-header-bg:   #faf6ec;
+  --color-section-warm:var(--palette-peach);
+  --color-header-bg:   rgba(250, 246, 236, 0.86);
   --color-footer-bg:   #3a2a22;
   --color-footer-text: #f3e6d2;
   --color-footer-muted:#cdb8a4;
   --color-footer-line: #5a4538;
   --color-footer-hover:#e6b08c;
+  --color-glass:       rgba(255, 250, 242, 0.72);
+  --color-glass-border:rgba(255, 255, 255, 0.82);
+  --shadow-glass:     0 18px 48px rgba(58, 42, 34, 0.1);
+  --radius-card:      26px;
+  --radius-panel:     32px;
+  --radius-control:   16px;
+  --radius-pill:      999px;
 
   /* ── Typography ── */
   --font-sans:  "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;

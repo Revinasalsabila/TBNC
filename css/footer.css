@@ -16,9 +16,9 @@ body {
 }
 
 body {
-  background: #3a2a22;
-  color: #f3e6d2;
-  font-family: Inter, Arial, sans-serif;
+  background: transparent;
+  color: var(--color-footer-text, #f3e6d2);
+  font-family: var(--font-sans, Inter, Arial, sans-serif);
 }
 
 a {
@@ -31,8 +31,8 @@ a:focus:not(:focus-visible) {
 }
 
 a:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid #f3e6d2;
+  border-radius: 6px;
+  outline: 2px solid var(--color-footer-hover, #e6b08c);
   outline-offset: 3px;
 }
 
@@ -40,8 +40,12 @@ a:focus-visible {
 
 .site-footer {
   padding: 56px 5% calc(32px + env(safe-area-inset-bottom, 0px));
-  background: #3a2a22;
-  color: #f3e6d2;
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  border-radius: var(--radius-panel, 32px) var(--radius-panel, 32px) 0 0;
+  background:
+    linear-gradient(135deg, rgba(58, 42, 34, 0.97), rgba(90, 69, 56, 0.94));
+  color: var(--color-footer-text, #f3e6d2);
+  box-shadow: 0 -12px 36px rgba(58, 42, 34, 0.12);
 }
 
 .footer-main {
@@ -58,7 +62,7 @@ a:focus-visible {
 }
 
 .footer-title {
-  color: #fff;
+  color: var(--color-footer-hover, #e6b08c);
   font-family: Lora, Georgia, serif;
   font-size: 56px;
   line-height: 1.1;
@@ -93,18 +97,18 @@ a:focus-visible {
 
 .footer-column a:hover,
 .footer-column a:focus-visible {
-  color: #e6b08c;
+  color: var(--color-footer-hover, #e6b08c);
 }
 
 .footer-heading {
   margin-bottom: 8px;
-  color: #cdb8a4;
+  color: var(--color-footer-muted, #cdb8a4);
   font-size: 12px;
   letter-spacing: 0.6px;
 }
 
 .footer-disclaimer {
-  color: #cdb8a4;
+  color: var(--color-footer-muted, #cdb8a4);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -118,8 +122,8 @@ a:focus-visible {
   gap: 12px;
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid #5a4538;
-  color: #cdb8a4;
+  border-top: 1px solid var(--color-footer-line, #5a4538);
+  color: var(--color-footer-muted, #cdb8a4);
   font-size: 13px;
   line-height: 1.5;
 }

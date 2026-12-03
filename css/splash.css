@@ -15,7 +15,7 @@ html.no-splash body.splash-active {
 }
 
 #splash {
-  --splash-bg: #fff6eb;
+  --splash-bg: var(--color-bg-warm, #fff4e2);
 
   position: fixed;
   top: 0;
@@ -29,7 +29,10 @@ html.no-splash body.splash-active {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  background: var(--splash-bg);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(233, 164, 79, 0.2), transparent 38%),
+    radial-gradient(circle at 80% 75%, rgba(240, 229, 207, 0.72), transparent 40%),
+    var(--splash-bg);
   animation: splash-lift 0.8s cubic-bezier(0.77, 0, 0.175, 1) 2.4s forwards;
   pointer-events: all;
 }
@@ -54,7 +57,7 @@ body.splash-active {
   z-index: 3;
   display: flex;
   align-items: center;
-  color: #3a2a22;
+  color: var(--color-ink, #3a2a22);
   font-family: "Lora", serif;
   font-size: clamp(32px, 8vw, 72px);
   text-align: center;
@@ -98,7 +101,9 @@ body.splash-active {
   margin-left: 16px;
   padding: 8px;
   border-radius: 50%;
-  background-color: #f5e8c8;
+  border: 1px solid var(--color-glass-border, rgba(255, 255, 255, 0.82));
+  background-color: var(--color-glass, rgba(255, 250, 242, 0.72));
+  box-shadow: var(--shadow-glass, 0 18px 48px rgba(58, 42, 34, 0.1));
   object-fit: contain;
   opacity: 0;
   animation: splash-letter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both;
