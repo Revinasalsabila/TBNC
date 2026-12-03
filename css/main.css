@@ -732,7 +732,7 @@ html::-webkit-scrollbar {
   }
 
   .site-footer-frame {
-    height: 600px;
+    height: 580px;
   }
 
   /* Hero */
@@ -864,6 +864,6 @@ html::-webkit-scrollbar {
 
 @media (max-width: 360px) {
   .site-footer-frame {
-    height: 760px;
+    height: 580px;
   }
 }

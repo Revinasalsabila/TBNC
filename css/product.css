@@ -478,12 +478,22 @@ button {
     width: 100%;
     padding-bottom: 4px;
     gap: 8px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent, #a8472f) rgba(122, 106, 92, 0.16);
   }
 
   .filters::-webkit-scrollbar {
-    display: none;
+    height: 4px;
+  }
+
+  .filters::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: rgba(122, 106, 92, 0.16);
+  }
+
+  .filters::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--color-accent, #a8472f);
   }
 
   .filter-button {
@@ -499,50 +509,59 @@ button {
     color: var(--color-muted);
   }
 
-  /* Grid Produk di Mobile: Kartu yang bersih, proporsional dan tidak memusingkan */
+  /* Two-column product cards sized for narrow mobile screens */
   .product-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
     padding: 16px 0 24px;
   }
 
   .product-card {
-    padding: 16px;
-    border-radius: 22px;
+    padding: 10px;
+    border-radius: 18px;
   }
 
   .product-image {
-    height: 190px;
-    aspect-ratio: auto;
-    border-radius: 16px;
+    aspect-ratio: 1;
+    border-radius: 12px;
   }
 
   .product-meta {
-    margin-top: 14px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
   }
 
   .product-category {
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.35px;
   }
 
   .product-price {
-    font-size: 18px;
+    font-size: 15px;
   }
 
   .product-name {
-    font-size: 20px;
+    font-size: 16px;
+    line-height: 1.25;
     margin: 6px 0 4px;
   }
 
   .product-description {
-    font-size: 13px;
+    font-size: 11px;
     line-height: 1.5;
   }
 
   .product-order {
-    margin-top: 14px;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .product-order a {
+    padding: 7px 5px;
+    font-size: 11px;
   }
 
   .availability-note {
@@ -553,7 +572,7 @@ button {
   }
 
   .site-footer-frame {
-    height: 600px;
+    height: 580px;
   }
 }
 
@@ -563,6 +582,6 @@ button {
 
 @media (max-width: 360px) {
   .site-footer-frame {
-    height: 760px;
+    height: 580px;
   }
 }

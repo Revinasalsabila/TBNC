@@ -326,6 +326,11 @@ a:focus-visible {
   color: var(--color-muted, #7a6a5c);
 }
 
+.contact a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .contact a:hover {
   color: var(--color-accent, #a8472f);
 }
@@ -392,6 +397,10 @@ a:focus-visible {
 @media (max-width: 720px) {
   .wrap {
     padding: 0 6%;
+  }
+
+  .hero-copy {
+    display: contents;
   }
 
   .hero {
@@ -549,7 +558,7 @@ a:focus-visible {
   }
 
   .site-footer-frame {
-    height: 600px;
+    height: 580px;
   }
 }
 
@@ -559,6 +568,6 @@ a:focus-visible {
 
 @media (max-width: 360px) {
   .site-footer-frame {
-    height: 760px;
+    height: 580px;
   }
 }
