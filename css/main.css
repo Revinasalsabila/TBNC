@@ -410,20 +410,16 @@ html::-webkit-scrollbar {
 .product-image {
   position: relative;
   height: 280px;
+  padding: 16px;
   overflow: hidden;
   border-radius: 20px;
+  background: #ffffff;
 }
 
-.product-image-chocolate {
-  background: linear-gradient(135deg, var(--palette-sand), var(--palette-cream));
-}
-
-.product-image-cheese {
-  background: linear-gradient(135deg, var(--palette-peach), var(--palette-cream));
-}
-
+.product-image-chocolate,
+.product-image-cheese,
 .product-image-beef {
-  background: linear-gradient(135deg, var(--palette-honey), var(--palette-sand));
+  background: #ffffff;
 }
 
 .product-badge {
@@ -627,8 +623,7 @@ html::-webkit-scrollbar {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
+  object-fit: contain;
 }
 
 .about-visual img {
